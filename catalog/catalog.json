@@ -1,0 +1,220 @@
+{
+  "projectName": "FreeRoom",
+  "lastUpdate": 1795798800,
+  "broker": {
+    "IP": "mosquitto",
+    "port": 1883
+  },
+  "deviceTTLSeconds": 120,
+  "servicesList": [
+    {
+      "serviceID": "presence_analytics_01",
+      "serviceType": "analytics",
+      "REST_endpoint": "http://presence_analytics:8081",
+      "MQTT_topic": [
+        "freeroom/+/+/+/sensors/motion",
+        "freeroom/+/+/+/events/override",
+        "freeroom/+/+/+/state/occupancy"
+      ],
+      "lastUpdate": 1795798800
+    },
+    {
+      "serviceID": "adaptive_lighting_01",
+      "serviceType": "controller",
+      "REST_endpoint": "http://adaptive_lighting:8082",
+      "MQTT_topic": [
+        "freeroom/+/+/+/sensors/lux",
+        "freeroom/+/+/+/events/override",
+        "freeroom/+/+/+/state/occupancy",
+        "freeroom/+/+/+/actuators/lighting"
+      ],
+      "lastUpdate": 1795798800
+    },
+    {
+      "serviceID": "influxdb_adaptor_01",
+      "serviceType": "adaptor",
+      "REST_endpoint": "http://influxdb_adaptor:8083",
+      "MQTT_topic": [
+        "freeroom/+/+/+/sensors/#",
+        "freeroom/+/+/+/events/#",
+        "freeroom/+/+/+/state/#",
+        "freeroom/+/+/+/actuators/#"
+      ],
+      "lastUpdate": 1795798800
+    },
+    {
+      "serviceID": "telegram_bot_01",
+      "serviceType": "user_awareness",
+      "REST_endpoint": "http://telegram_bot:8084",
+      "MQTT_topic": [
+        "freeroom/+/+/+/state/occupancy"
+      ],
+      "lastUpdate": 1795798800
+    }
+  ],
+  "buildingsList": [
+    {
+      "buildingID": "building_A",
+      "buildingName": "Main Campus Building A",
+      "floors": [
+        {
+          "floorID": "floor_1",
+          "rooms": ["room_101", "room_102"]
+        },
+        {
+          "floorID": "floor_2",
+          "rooms": ["room_201"]
+        }
+      ]
+    }
+  ],
+  "roomsList": [
+    {
+      "roomID": "room_101",
+      "buildingID": "building_A",
+      "floorID": "floor_1",
+      "roomName": "Study Room 101 (Physical Prototype)",
+      "capacity": 8,
+      "occupancyState": "FREE",
+      "occupiedSince": null,
+      "lightingPWM": 0,
+      "overrideActive": false,
+      "isSimulated": false,
+      "deviceIDs": ["rpi_room_101", "sim_lux_room_101"],
+      "lastUpdate": 1795798800
+    },
+    {
+      "roomID": "room_102",
+      "buildingID": "building_A",
+      "floorID": "floor_1",
+      "roomName": "Study Room 102 (Simulated)",
+      "capacity": 12,
+      "occupancyState": "OCCUPIED",
+      "occupiedSince": 1795797000,
+      "lightingPWM": 65,
+      "overrideActive": false,
+      "isSimulated": true,
+      "deviceIDs": ["sim_room_102"],
+      "lastUpdate": 1795798800
+    },
+    {
+      "roomID": "room_201",
+      "buildingID": "building_A",
+      "floorID": "floor_2",
+      "roomName": "Meeting Room 201 (Simulated)",
+      "capacity": 6,
+      "occupancyState": "FREE",
+      "occupiedSince": null,
+      "lightingPWM": 0,
+      "overrideActive": false,
+      "isSimulated": true,
+      "deviceIDs": ["sim_room_201"],
+      "lastUpdate": 1795798800
+    }
+  ],
+  "devicesList": [
+    {
+      "deviceID": "rpi_room_101",
+      "deviceName": "Raspberry Pi 3B Prototype Node",
+      "roomID": "room_101",
+      "buildingID": "building_A",
+      "floorID": "floor_1",
+      "isSimulated": false,
+      "measureType": ["motion", "override_button"],
+      "actuatorType": ["pwm_led", "status_led"],
+      "availableServices": ["MQTT"],
+      "servicesDetails": [
+        {
+          "serviceType": "MQTT",
+          "publishTopics": [
+            "freeroom/building_A/floor_1/room_101/sensors/motion",
+            "freeroom/building_A/floor_1/room_101/events/override"
+          ],
+          "subscribeTopics": [
+            "freeroom/building_A/floor_1/room_101/actuators/lighting"
+          ]
+        }
+      ],
+      "lastUpdate": 1795798800
+    },
+    {
+      "deviceID": "sim_lux_room_101",
+      "deviceName": "Virtual Lux Sensor (Room 101)",
+      "roomID": "room_101",
+      "buildingID": "building_A",
+      "floorID": "floor_1",
+      "isSimulated": true,
+      "measureType": ["lux"],
+      "actuatorType": [],
+      "availableServices": ["MQTT"],
+      "servicesDetails": [
+        {
+          "serviceType": "MQTT",
+          "publishTopics": [
+            "freeroom/building_A/floor_1/room_101/sensors/lux"
+          ],
+          "subscribeTopics": []
+        }
+      ],
+      "lastUpdate": 1795798800
+    },
+    {
+      "deviceID": "sim_room_102",
+      "deviceName": "Simulated Room 102 Node",
+      "roomID": "room_102",
+      "buildingID": "building_A",
+      "floorID": "floor_1",
+      "isSimulated": true,
+      "measureType": ["motion", "lux"],
+      "actuatorType": ["pwm_led", "status_led"],
+      "availableServices": ["MQTT"],
+      "servicesDetails": [
+        {
+          "serviceType": "MQTT",
+          "publishTopics": [
+            "freeroom/building_A/floor_1/room_102/sensors/motion",
+            "freeroom/building_A/floor_1/room_102/sensors/lux"
+          ],
+          "subscribeTopics": [
+            "freeroom/building_A/floor_1/room_102/actuators/lighting"
+          ]
+        }
+      ],
+      "lastUpdate": 1795798800
+    },
+    {
+      "deviceID": "sim_room_201",
+      "deviceName": "Simulated Room 201 Node",
+      "roomID": "room_201",
+      "buildingID": "building_A",
+      "floorID": "floor_2",
+      "isSimulated": true,
+      "measureType": ["motion", "lux"],
+      "actuatorType": ["pwm_led", "status_led"],
+      "availableServices": ["MQTT"],
+      "servicesDetails": [
+        {
+          "serviceType": "MQTT",
+          "publishTopics": [
+            "freeroom/building_A/floor_2/room_201/sensors/motion",
+            "freeroom/building_A/floor_2/room_201/sensors/lux"
+          ],
+          "subscribeTopics": [
+            "freeroom/building_A/floor_2/room_201/actuators/lighting"
+          ]
+        }
+      ],
+      "lastUpdate": 1795798800
+    }
+  ],
+  "usersList": [
+    {
+      "userID": "user_01",
+      "userName": "Alice Rossi",
+      "role": "student",
+      "chatID": 123456789,
+      "watchedRooms": ["room_102"],
+      "lastUpdate": 1795798800
+    }
+  ]
+}
