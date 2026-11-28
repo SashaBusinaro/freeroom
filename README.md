@@ -19,3 +19,20 @@ freeroom/
 ├── grafana/             # Grafana provisioning & dashboards
 └── README.md
 ```
+
+## Development Setup
+
+1. Install development tools (`ruff` and `pre-commit`):
+   ```bash
+   pip install -e ".[dev]"
+   ```
+2. Enable Git pre-commit hooks:
+   ```bash
+   pre-commit install
+   ```
+3. Run checks manually at any time:
+   ```bash
+   ruff check --fix .
+   ruff format .
+   pre-commit run --all-files
+   ```
