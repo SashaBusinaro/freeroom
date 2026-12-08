@@ -1,4 +1,4 @@
-# FreeRoom — Smart Room & Study Space Finder
+# FreeRoom - Smart Room & Study Space Finder
 
 Microservices-based IoT platform for real-time room occupancy monitoring, availability notifications, historical occupancy analytics, and automated adaptive lighting.
 
@@ -36,3 +36,29 @@ freeroom/
    ruff format .
    pre-commit run --all-files
    ```
+
+## Git Workflow
+
+Direct pushes to `main` are protected. Use a separate branch for each microservice or change:
+
+```bash
+# 1. Start from an up-to-date main branch
+git checkout main
+git pull
+
+# 2. Create a new branch for your work
+git checkout -b feat/<service-name>
+
+# 3. Stage and commit your changes
+git add .
+git commit -m "feat(<service-name>): short description"
+
+# 4. Push the branch and open a Pull Request on GitHub
+git push -u origin feat/<service-name>
+```
+
+Once the `CI / lint` check passes on GitHub, click **Squash and merge** on the Pull Request.
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
